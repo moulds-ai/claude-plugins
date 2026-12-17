@@ -71,6 +71,10 @@ G="A host that needs approval can be reached only while a run started by an appr
 grep -qF -- "$G" "$SKILL" && grep -qF -- "$G" "$PLUGIN/README.md" && pass "the approval guarantee is word for word in the skill and the README" || fail "the approval guarantee changed"
 grep -q 'every public address is allowed' "$SKILL" && grep -q 'every public address is allowed' "$PLUGIN/README.md" && grep -q 'there is none until you set one' "$SKILL" && grep -q 'there is none until you set one' "$PLUGIN/README.md" && pass "the address and cap defaults are stated" || fail "a default (addresses or cap) is not stated"
 grep -h 'A2A' "$SKILL" "$PLUGIN/README.md" | grep -qv 'another agent would call it' && fail "A2A is named without saying what it is" || pass "A2A is explained wherever it is named"
+P="Moulds is free during early access. Pricing will be announced before anything is charged."
+grep -qF -- "$P" "$SKILL" && grep -qF -- "$P" "$PLUGIN/README.md" && grep -q 'Never name an amount' "$SKILL" && pass "the price sentence is word for word in the skill and the README" || fail "the price sentence changed"
+grep -qE '[$€£][[:space:]]*[0-9]|[0-9][0-9.,]*[[:space:]]*(USD|EUR|GBP|dollars?|euros?)|per (agent|month|year)|/month|/year' "$SKILL" "$PLUGIN/README.md" "$PLUGIN/.claude-plugin/plugin.json" && fail "an amount of money is named" || pass "no amount of money is named"
+grep -q 'begin your first reply, before step 1' "$SKILL" && grep -q 'approves by hand: you ask for one at https://app.moulds.ai/waitlist' "$SKILL" && pass "the first reply names the account and the waitlist" || fail "the first reply's account sentence is missing"
 grep -qE 'pip install moulds|python3 -m pip' "$SKILL" "$PLUGIN/README.md" && fail "a pip install line (refused by a managed Python)" || pass "no pip install line"
 for url in https://app.moulds.ai/waitlist https://app.moulds.ai/sign-in; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$url")

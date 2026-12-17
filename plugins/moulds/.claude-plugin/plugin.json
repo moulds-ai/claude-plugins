@@ -2,7 +2,7 @@
   "name": "moulds",
   "displayName": "Moulds",
   "version": "0.1.0",
-  "description": "Put a Python AI agent you already built into production on Moulds, a hosted service that runs it on its own servers. Its one skill tells Claude how to prepare and check the agent on your machine with the moulds command, which needs no account, and to deploy it only after you say yes. Deploying needs a Moulds early-access account: ask for one at https://app.moulds.ai/waitlist; each request is approved by hand. On Moulds, every call the agent makes goes through one proxy that enforces an allowlist, a daily spend cap and approvals, and Moulds records every call.",
+  "description": "Put a Python AI agent you already built into production on Moulds, a hosted service that runs it on its own servers and puts every call it makes through one proxy that enforces an allowlist, a daily spend cap and approvals. Its one skill tells Claude how to prepare and check the agent on your machine with the moulds command, which needs no account, and to deploy it only after you say yes. Deploying needs a Moulds early-access account: ask for one at https://app.moulds.ai/waitlist; each request is approved by hand. Moulds records every call the agent makes.",
   "author": {
     "name": "Moulds",
     "email": "rahul@moulds.ai"
