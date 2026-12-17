@@ -1,20 +1,18 @@
 {
   "name": "moulds",
-  "description": "moulds.ai plugins for Claude Code — turn your automations (MCP servers, scripts, ideas) into deployed, monetizable agents on moulds.ai.",
+  "description": "Moulds plugins for Claude Code: run an AI agent you already built in production on Moulds.",
   "owner": {
-    "name": "moulds.ai",
+    "name": "Moulds",
     "email": "rahul@moulds.ai"
   },
   "plugins": [
     {
-      "name": "moulds-ship",
-      "description": "Ship an automation in your current directory (MCP server / script / idea) to the moulds.ai marketplace as a live agent.",
-      "version": "0.1.0",
-      "source": "./plugins/moulds-ship",
-      "author": {
-        "name": "moulds.ai",
-        "email": "rahul@moulds.ai"
-      }
+      "name": "moulds",
+      "source": "./plugins/moulds",
+      "description": "Put a Python AI agent you already built into production on Moulds, a hosted service that runs it on its own servers and puts every call it makes through one proxy that enforces an allowlist, a daily spend cap and approvals. Its one skill tells Claude how to prepare and check the agent on your machine, with no account, and to deploy it only after you say yes; deploying needs an early-access account, approved by hand."
     }
-  ]
+  ],
+  "renames": {
+    "moulds-ship": null
+  }
 }
