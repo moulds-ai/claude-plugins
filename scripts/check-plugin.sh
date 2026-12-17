@@ -26,7 +26,7 @@ SRC=$("$TMP/tools/moulds/bin/python" -I -c 'import moulds, os; print(os.path.dir
 "$M" --version | grep -q "moulds, version $VERSION" && pass "moulds --version prints $VERSION" || fail "moulds --version"
 
 # 3. Every command and option the skill names exists in that version.
-for pair in "init --entry" "init --no-dockerfile" "init --force" "audit --help" "check --input" "check --env" "check --env-file" "deploy --agent" "logs --agent"; do
+for pair in "init --entry" "init --no-dockerfile" "init --force" "audit --help" "check --input" "check --env" "check --env-file" "deploy --agent" "deploy --restart" "logs --agent"; do
   cmd=${pair%% *}; opt=${pair#* }
   grep -q -- "moulds $cmd" "$SKILL" || fail "the skill never names moulds $cmd"
   "$M" "$cmd" --help 2>/dev/null | grep -q -- "$opt" && pass "moulds $cmd $opt" || fail "moulds $cmd has no $opt"
@@ -66,6 +66,11 @@ grep -qE '(^|[[:space:]])!`' "$SKILL" && fail "the skill has a !\` line" || pass
 grep -qE 'moulds login --token|--token-stdin' "$SKILL" && fail "the skill passes a token" || pass "no token on a command line"
 grep -qE -- '--env-file[[:space:]]+`?\.env([^[:alnum:]._-]|$)' "$SKILL" && fail "the skill points --env-file at .env" || pass "no --env-file .env"
 grep -q 'holds only' "$SKILL" && grep -q 'git check-ignore -q' "$SKILL" && grep -q 'test -L <path>' "$SKILL" && pass "the dotenv file holds only the named variables and is checked as ignored and as no link" || fail "the dotenv rule is missing"
+grep -q 'sends none of your keys' "$SKILL" && grep -q 'sends none of your keys' "$PLUGIN/README.md" && grep -q 'moulds deploy --agent <name> --restart' "$SKILL" && pass "the skill and the README say how keys reach the agent" || fail "the keys sentence is missing"
+G="A host that needs approval can be reached only while a run started by an approval is running. Moulds does not check what that run sends or how many calls it makes; the run's page lists every call it made to that host."
+grep -qF -- "$G" "$SKILL" && grep -qF -- "$G" "$PLUGIN/README.md" && pass "the approval guarantee is word for word in the skill and the README" || fail "the approval guarantee changed"
+grep -q 'every public address is allowed' "$SKILL" && grep -q 'every public address is allowed' "$PLUGIN/README.md" && grep -q 'there is none until you set one' "$SKILL" && grep -q 'there is none until you set one' "$PLUGIN/README.md" && pass "the address and cap defaults are stated" || fail "a default (addresses or cap) is not stated"
+grep -h 'A2A' "$SKILL" "$PLUGIN/README.md" | grep -qv 'another agent would call it' && fail "A2A is named without saying what it is" || pass "A2A is explained wherever it is named"
 grep -qE 'pip install moulds|python3 -m pip' "$SKILL" "$PLUGIN/README.md" && fail "a pip install line (refused by a managed Python)" || pass "no pip install line"
 for url in https://app.moulds.ai/waitlist https://app.moulds.ai/sign-in; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$url")

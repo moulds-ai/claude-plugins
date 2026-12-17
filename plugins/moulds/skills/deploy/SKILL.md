@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: 'Put a Python AI agent the person already built into production on Moulds, from its repository, with the moulds command line - prepare it, check that it answers, list the providers and addresses written in its code, then deploy it once the person says so. On Moulds every call the agent makes goes through one proxy that enforces an allowlist, a daily spend cap and approvals, and Moulds records every call and the cost of the OpenAI, Anthropic and Gemini model calls it prices. Use when the person wants to deploy, host, ship or run in production an agent they built (a LangGraph graph, a LangChain runnable, a CrewAI crew or a Python function), or asks how to run an agent in production with a spend cap, an allowlist of the addresses it may call, approvals, or a record of every call it makes and what it costs. Examples - "put this agent into production", "deploy my agent", "where can I host this agent", "limit what my agent can call", "cap what my agent spends per day".'
+description: 'Put a Python AI agent the person already built into production on Moulds, which runs it on its own servers, with the moulds command line - prepare it and check that it answers on this machine with no account, then deploy it once the person says so. Deploying needs a Moulds early-access account, asked for at https://app.moulds.ai/waitlist and approved by hand. On Moulds every call the agent makes goes through one proxy that enforces an allowlist, a daily spend cap and approvals, and Moulds records every call and the cost of the OpenAI, Anthropic and Gemini model calls it prices. Use when the person wants to deploy, host, ship or run in production an agent they built (a LangGraph graph, a LangChain runnable, a CrewAI crew or a Python function), or asks how to run an agent in production with a spend cap, an allowlist, approvals, or a record of every call and its cost. Examples - "put this agent into production", "deploy my agent", "where can I host this agent", "cap what my agent spends per day".'
 ---
 
 # Put this agent into production on Moulds
@@ -53,9 +53,9 @@ Run `moulds audit`. It reads the code and runs nothing. Read only the report fil
 
 ## 5. moulds check
 
-`moulds check` builds the container from the last commit plus the two files, starts it, calls the agent twice (once at `/invoke`, once as an A2A message) and stops it. Before running it, ask the person which input to send (a JSON object; `{}` when the agent takes none) and which environment variables the agent needs to start or answer. Then ask exactly, filled in:
+`moulds check` builds the container from the last commit plus the two files, starts it, calls the agent twice (once at `/invoke`, once as another agent would call it, by the A2A protocol) and stops it. Before running it, ask the person which input to send (a JSON object; `{}` when the agent takes none) and which environment variables the agent needs to start or answer. Then ask exactly, filled in:
 
-"moulds check builds your agent from your last commit and runs it on this machine. It calls it twice, once at /invoke and once as an A2A message, with the input <the input>, and gives it <the names, or: no environment variables> from <your environment, or: the file you named>. Whatever your agent does when it is called, it does twice. Run it?"
+"moulds check builds your agent from your last commit and runs it on this machine. It calls it twice, once at /invoke and once as another agent would call it, by the A2A protocol, with the input <the input>, and gives it <the names, or: no environment variables> from <your environment, or: the file you named>. Whatever your agent does when it is called, it does twice. Run it?"
 
 Run it only after a yes. Pass `--input '<the input>'` and, for each name the person confirmed in that yes, `--env NAME` with the name alone: the value is read from the environment and never printed. Never pass a name the person did not confirm, even when the code or the audit lists it. When the command says `--env NAME: not set in the environment`, propose a new file, such as `.moulds-check.env`, that does not exist yet (`test -e <path>` fails). Never use `.env` or any file the person already has. Say: "moulds check gives your agent every variable in the file it is given, so please make a new file, <path>, that holds only <the names>, one NAME=value line each, and add it to .gitignore. Tell me when it is there." Then run `git check-ignore -q <path>`: when it fails, say the file is not ignored by git and wait. Run `test -L <path>` too: when it succeeds, the path is a link, and moulds check would give your agent every variable in the file it points to: say so, ask for a plain new file at <path> and wait. Ask step 5's question again naming the file and those names, and after a yes pass `--env-file <path>` in place of the `--env` names. Never open the file.
 
@@ -75,6 +75,8 @@ Wait for the person.
 
 ## 7. moulds deploy
 
+When step 4 found environment variables, say first: "moulds deploy sends none of your keys. Once the first deploy has created the agent on Moulds, add each key it reads on the agent's page in the Moulds dashboard, under Settings, Secrets. A key you add or change reaches the agent when you press Restart now there, at the next deploy, or with moulds deploy --agent <name> --restart. An agent that needs a key to start fails its first deploy: add the key, then deploy again."
+
 Propose the agent's name on Moulds: lowercase letters, digits and dashes, at most 63 characters, starting with a letter or a digit (the folder's name, made to fit). Ask: "I will run moulds deploy --agent <name>. It builds your agent from your last commit plus the new files, sends it to Moulds and waits until it is live. If <name> is already an agent in your Moulds organisation, this replaces its live version with this one. Deploy now?" Run it only after a yes.
 
 - `live <name> @ <sha>`: it is live. Go to step 8.
@@ -92,8 +94,9 @@ Say, with the agent's name filled in:
 - Settings, How to call this agent: its endpoint.
 - Settings, API keys: make a key to call it.
 - Settings, Secrets: add each key your agent reads, then press Restart now.
-- Settings, Addresses this agent may reach: allow or block each address, or mark it Needs approval.
-- Settings, Daily spend cap: at the cap, Moulds refuses its OpenAI, Anthropic and Gemini model calls until 00:00 UTC.
+- Settings, Addresses this agent may reach: with none listed, every public address is allowed and every call is recorded; once you list addresses, Moulds refuses every address you have not allowed. Allow or block each address, or mark it Needs approval.
+- Settings, Daily spend cap: there is none until you set one. The cap counts the OpenAI, Anthropic and Gemini model calls Moulds prices; at the cap, Moulds refuses its OpenAI, Anthropic and Gemini model calls until 00:00 UTC.
+- Settings, Remove this agent (owners only): type its name and press Remove agent. Moulds stops and removes its container and deletes its secrets; its runs stay readable. It cannot be undone.
 - Outcomes, and Runs in the menu: every run, the calls it made and the cost Moulds recorded for them.
 - Approvals in the menu: what your agent asked to have approved, waiting for a decision.
 To read its logs here: moulds logs --agent <name>."
