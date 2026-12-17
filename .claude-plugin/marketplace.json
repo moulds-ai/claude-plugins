@@ -9,7 +9,7 @@
     {
       "name": "moulds",
       "source": "./plugins/moulds",
-      "description": "Put a Python AI agent you already built into production on Moulds, from its repository."
+      "description": "Put a Python AI agent you already built into production on Moulds, a hosted service that runs it on its own servers and puts every call it makes through one proxy that enforces an allowlist, a daily spend cap and approvals. Its one skill tells Claude how to prepare and check the agent on your machine, with no account, and to deploy it only after you say yes; deploying needs an early-access account, approved by hand."
     }
   ],
   "renames": {
