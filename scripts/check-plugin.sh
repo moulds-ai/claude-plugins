@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Check the moulds plugin against the published moulds command line.
-# Usage: scripts/check-plugin.sh [moulds version, default 0.1.0]. Needs claude and uv. Exit 0 when every check passes.
+# Usage: scripts/check-plugin.sh [moulds version, default 0.1.1]. Needs claude and uv. Exit 0 when every check passes.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PLUGIN="$ROOT/plugins/moulds"
 SKILL="$PLUGIN/skills/deploy/SKILL.md"
-VERSION="${1:-0.1.0}"
+VERSION="${1:-0.1.1}"
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/check-plugin.XXXXXX")  # left for the system to clear
 FAILED=0
 export CLAUDE_CONFIG_DIR="$TMP/claude"  # Claude Code reads and writes nothing of the caller's own settings
