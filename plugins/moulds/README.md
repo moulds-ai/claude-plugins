@@ -20,12 +20,15 @@ The plugin runs nothing itself: Claude asks before it installs `moulds`, runs yo
 | `moulds login` (you run it, in your own terminal) | the token you make on your Profile page | `~/.moulds/credentials.json`, a copy in Docker | the token to the Moulds API and registry |
 | `moulds deploy` | your last commit, the saved token | nothing | the image to the Moulds registry, its version to `https://api.moulds.ai`; waits until live |
 | `moulds logs` | the saved token | nothing | a request for your agent's logs to the Moulds API |
+| `moulds credits` | the saved token | nothing | a request for your organisation's credits and use to the Moulds API |
 
 Moulds stores each outbound call's time, address, method, path, proxy decision, status, duration and size; each model call's provider, model, tokens and cost; and each run's input and answer, cut when large. It stores no body of an outbound or model call: no prompts, no completions.
 
 ## Good to know
 
 **Your keys.** `moulds deploy` sends none of your keys. Once the first deploy has created the agent, add them on its page under Settings, Secrets; each reaches it when you press Restart now, deploy again, or run `moulds deploy --agent <name> --restart`. An agent that needs a key to start fails its first deploy: add the key, then deploy again.
+
+**The key Moulds provides.** Where Moulds provides an Anthropic key for your organisation, an agent with no model provider key among its secrets uses it, and its model calls are paid from your organisation's credits. Calls that carry the agent's own key cost no credits. The agent's Settings show a Model key card that says which key it uses. The Credits page and `moulds credits` show what is left and what each agent used.
 
 **Defaults.** Addresses: with none listed, every public address is allowed; once you list addresses, Moulds refuses every address you have not allowed. Daily spend cap: there is none until you set one. The cap counts the OpenAI, Anthropic and Gemini model calls Moulds prices.
 

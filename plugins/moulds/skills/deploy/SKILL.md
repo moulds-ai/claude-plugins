@@ -33,7 +33,7 @@ Read files only; run nothing of the person's, and install nothing yet.
 
 ## 2. The tools
 
-Run `moulds --version`. It prints `moulds, version 0.1.1` or later: go on. When it prints an older version, say: "Your moulds command is version <the version>. Version 0.1.1 fixes problems a first deploy can meet. Shall I run <`uv tool upgrade moulds` when uv installed it, else `pipx upgrade moulds`>?" Upgrade only after a yes, then run `moulds --version` again. When the command is not found:
+Run `moulds --version`. It prints `moulds, version 0.1.2` or later: go on. When it prints an older version, say: "Your moulds command is version <the version>. Version 0.1.2 fixes problems a first deploy can meet and adds moulds credits. Shall I run <`uv tool upgrade moulds` when uv installed it, else `pipx upgrade moulds`>?" Upgrade only after a yes, then run `moulds --version` again. When the command is not found:
 
 1. Run `uv --version` and `pipx --version`. Offer `uv tool install moulds` when uv answers, else `pipx install moulds` when pipx answers. Say: "The moulds command is not installed. It is on PyPI and needs Python 3.11 or newer. Shall I run <the line>?" Install only after a yes.
 2. When neither answers, say: "The moulds command installs with uv or pipx, and this machine has neither. Install uv from https://docs.astral.sh/uv/ and ask me again." and stop.
@@ -77,7 +77,7 @@ Wait for the person.
 
 ## 7. moulds deploy
 
-When step 4 found environment variables, say first: "moulds deploy sends none of your keys. Once the first deploy has created the agent on Moulds, add each key it reads on the agent's page in the Moulds dashboard, under Settings, Secrets. A key you add or change reaches the agent when you press Restart now there, at the next deploy, or with moulds deploy --agent <name> --restart. An agent that needs a key to start fails its first deploy: add the key, then deploy again."
+When step 4 found environment variables, say first: "moulds deploy sends none of your keys. Once the first deploy has created the agent on Moulds, add each key it reads on the agent's page in the Moulds dashboard, under Settings, Secrets. A key you add or change reaches the agent when you press Restart now there, at the next deploy, or with moulds deploy --agent <name> --restart. An agent that needs a key to start fails its first deploy: add the key, then deploy again." When step 4 found Anthropic among the model providers, add: "If the Credits page of the Moulds dashboard says Moulds provides an Anthropic key for your organisation, you can leave your Anthropic key out: an agent with no model provider key among its secrets uses the key Moulds provides, and its model calls are paid from your organisation's credits."
 
 Propose the agent's name on Moulds: lowercase letters, digits and dashes, at most 63 characters, starting with a letter or a digit (the folder's name, made to fit). Ask: "I will run moulds deploy --agent <name>. It builds your agent from your last commit plus the new files, sends it to Moulds and waits until it is live. If <name> is already an agent in your Moulds organisation, this replaces its live version with this one. Deploy now?" Run it only after a yes.
 
@@ -96,11 +96,13 @@ Say, with the agent's name filled in:
 - Settings, How to call this agent: its endpoint.
 - Settings, API keys: make a key to call it.
 - Settings, Secrets: add each key your agent reads, then press Restart now.
+- Settings, Model key (shown when Moulds provides an Anthropic key for your organisation): which key this agent's model calls use, and, for owners and approvers, one button to use the key Moulds provides.
 - Settings, Addresses this agent may reach: with none listed, every public address is allowed and every call is recorded; once you list addresses, Moulds refuses every address you have not allowed. Allow or block each address, or mark it Needs approval.
 - Settings, Daily spend cap: there is none until you set one. The cap counts the OpenAI, Anthropic and Gemini model calls Moulds prices; at the cap, Moulds refuses its OpenAI, Anthropic and Gemini model calls until 00:00 UTC.
 - Settings, Remove this agent (owners only): type its name and press Remove agent. Moulds stops and removes its container and deletes its secrets; its runs stay readable. It cannot be undone.
 - Outcomes, and Runs in the menu: every run, the calls it made and the cost Moulds recorded for them.
 - Approvals in the menu: what your agent asked to have approved, waiting for a decision.
-To read its logs here: moulds logs --agent <name>."
+- Credits in the menu: your organisation's credits, what was used today and in the last 30 days, and what each agent used.
+To read its logs here: moulds logs --agent <name>. To see your organisation's credits here: moulds credits."
 
 When the person asks about Needs approval, say exactly: "A host that needs approval can be reached only while a run started by an approval is running. Moulds does not check what that run sends or how many calls it makes; the run's page lists every call it made to that host. How to report items and ask for approval: /guides/approvals on the dashboard."
