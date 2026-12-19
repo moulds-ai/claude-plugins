@@ -32,6 +32,14 @@ for pair in "init --entry" "init --no-dockerfile" "init --force" "audit --help" 
   "$M" "$cmd" --help 2>/dev/null | grep -q -- "$opt" && pass "moulds $cmd $opt" || fail "moulds $cmd has no $opt"
 done
 
+# 3b. Every `moulds <command> --<option>` written anywhere in the skill exists in that version.
+grep -oE "moulds [a-z]+( (<[^>]*>|--?[a-z][a-z-]*|[A-Z_]+|'[^']*'))* --[a-z][a-z-]*( (<[^>]*>|--?[a-z][a-z-]*|[A-Z_]+|'[^']*'))*" "$SKILL" | sort -u | while read -r _ cmd rest; do
+  for opt in $(printf '%s\n' "$rest" | grep -oE -- '--[a-z][a-z-]*'); do
+    "$M" "$cmd" --help 2>/dev/null | grep -q -- "$opt" || echo "FAIL  the skill names moulds $cmd $opt, which that version does not have"
+  done
+done > "$TMP/named"
+grep -q '^FAIL' "$TMP/named" && { cat "$TMP/named"; FAILED=1; } || pass "every moulds command and option the skill names exists"
+
 # 4. Every line the skill waits for is printed by that version (a literal fragment of its source).
 while IFS= read -r fragment; do
   [ -z "$fragment" ] && continue
