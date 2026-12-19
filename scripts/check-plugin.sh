@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Check the moulds plugin against the published moulds command line.
-# Usage: scripts/check-plugin.sh [moulds version, default 0.1.1]. Needs claude and uv. Exit 0 when every check passes.
+# Usage: scripts/check-plugin.sh [moulds version, default 0.1.2]. Needs claude and uv. Exit 0 when every check passes.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PLUGIN="$ROOT/plugins/moulds"
 SKILL="$PLUGIN/skills/deploy/SKILL.md"
-VERSION="${1:-0.1.1}"
+VERSION="${1:-0.1.2}"
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/check-plugin.XXXXXX")  # left for the system to clear
 FAILED=0
 export CLAUDE_CONFIG_DIR="$TMP/claude"  # Claude Code reads and writes nothing of the caller's own settings
@@ -26,11 +26,19 @@ SRC=$("$TMP/tools/moulds/bin/python" -I -c 'import moulds, os; print(os.path.dir
 "$M" --version | grep -q "moulds, version $VERSION" && pass "moulds --version prints $VERSION" || fail "moulds --version"
 
 # 3. Every command and option the skill names exists in that version.
-for pair in "init --entry" "init --no-dockerfile" "init --force" "audit --help" "check --input" "check --env" "check --env-file" "deploy --agent" "deploy --restart" "logs --agent"; do
+for pair in "init --entry" "init --no-dockerfile" "init --force" "audit --help" "check --input" "check --env" "check --env-file" "deploy --agent" "deploy --restart" "logs --agent" "credits --api-url"; do
   cmd=${pair%% *}; opt=${pair#* }
   grep -q -- "moulds $cmd" "$SKILL" || fail "the skill never names moulds $cmd"
   "$M" "$cmd" --help 2>/dev/null | grep -q -- "$opt" && pass "moulds $cmd $opt" || fail "moulds $cmd has no $opt"
 done
+
+# 3b. Every `moulds <command> --<option>` written anywhere in the skill exists in that version.
+grep -oE "moulds [a-z]+( (<[^>]*>|--?[a-z][a-z-]*|[A-Z_]+|'[^']*'))* --[a-z][a-z-]*( (<[^>]*>|--?[a-z][a-z-]*|[A-Z_]+|'[^']*'))*" "$SKILL" | sort -u | while read -r _ cmd rest; do
+  for opt in $(printf '%s\n' "$rest" | grep -oE -- '--[a-z][a-z-]*'); do
+    "$M" "$cmd" --help 2>/dev/null | grep -q -- "$opt" || echo "FAIL  the skill names moulds $cmd $opt, which that version does not have"
+  done
+done > "$TMP/named"
+grep -q '^FAIL' "$TMP/named" && { cat "$TMP/named"; FAILED=1; } || pass "every moulds command and option the skill names exists"
 
 # 4. Every line the skill waits for is printed by that version (a literal fragment of its source).
 while IFS= read -r fragment; do
