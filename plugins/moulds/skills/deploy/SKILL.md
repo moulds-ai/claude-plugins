@@ -77,7 +77,7 @@ Wait for the person.
 
 ## 7. moulds deploy
 
-When step 4 found environment variables, say first: "moulds deploy sends none of your keys. Once the first deploy has created the agent on Moulds, add each key it reads on the agent's page in the Moulds dashboard, under Settings, Secrets. A key you add or change reaches the agent when you press Restart now there, at the next deploy, or with moulds deploy --agent <name> --restart. An agent that needs a key to start fails its first deploy: add the key, then deploy again." When step 4 found Anthropic and no other model provider, and none of the environment variables it names is another provider's key (such as OPENAI_API_KEY, GEMINI_API_KEY or GOOGLE_API_KEY), add: "If the Credits page of the Moulds dashboard says your agents' model calls on the Anthropic key Moulds provides for this organisation are paid from its credits, you can leave your Anthropic key out: an agent with no model provider key among its secrets uses the key Moulds provides for its calls to Anthropic, and they are paid from your organisation's credits."
+When step 4 found environment variables, say first: "moulds deploy sends none of your keys. Once the first deploy has created the agent on Moulds, add each key it reads on the agent's page in the Moulds dashboard, under Settings, Secrets. A key you add or change reaches the agent when you press Restart now as you save it, when you deploy a new commit, or with moulds deploy --agent <name> --restart. An agent that needs a key to start fails its first deploy: add the key, then run moulds deploy --agent <name> --restart." When step 4 found Anthropic and no other model provider, and none of the environment variables it names is another provider's key (such as OPENAI_API_KEY, GEMINI_API_KEY or GOOGLE_API_KEY), add: "If the Credits page of the Moulds dashboard says your agents' model calls on the Anthropic key Moulds provides for this organisation are paid from its credits, you can leave your Anthropic key out: an agent whose image moulds init made, with no model provider key among its secrets, uses the key Moulds provides for its calls to Anthropic, and they are paid from your organisation's credits."
 
 Propose the agent's name on Moulds: lowercase letters, digits and dashes, at most 63 characters, starting with a letter or a digit (the folder's name, made to fit). Ask: "I will run moulds deploy --agent <name>. It builds your agent from your last commit plus the new files, sends it to Moulds and waits until it is live. If <name> is already an agent in your Moulds organisation, this replaces its live version with this one. Deploy now?" Run it only after a yes.
 
@@ -95,14 +95,14 @@ Say, with the agent's name filled in:
 "<name> is live on Moulds. Sign in at https://app.moulds.ai/sign-in, then open Agents, then <name>:
 - Settings, How to call this agent: its endpoint.
 - Settings, API keys: make a key to call it.
-- Settings, Secrets: add each key your agent reads, then press Restart now.
+- Settings, Secrets: add each key your agent reads, and press Restart now as you save it.
 - Settings, Model key (shown when Moulds provides an Anthropic key for your organisation): which key this agent's model calls use; for an agent with a key of its own, owners and approvers have one button that switches it to the key Moulds provides, removing its model provider keys and restarting it.
 - Settings, Addresses this agent may reach: with none listed, every public address is allowed and every call is recorded; once you list addresses, Moulds refuses every address you have not allowed. Allow or block each address, or mark it Needs approval.
 - Settings, Daily spend cap: there is none until you set one. The cap counts the OpenAI, Anthropic and Gemini model calls Moulds prices; at the cap, Moulds refuses its OpenAI, Anthropic and Gemini model calls until 00:00 UTC.
-- Settings, Remove this agent (owners only): type its name and press Remove agent. Moulds stops and removes its container and deletes its secrets; its runs stay readable. It cannot be undone.
+- Settings, Remove this agent (owners only): type the agent's name as it appears in its address and press Remove agent. Moulds stops and removes its container and deletes its secrets; its runs stay readable. It cannot be undone.
 - Outcomes, and Runs in the menu: every run, the calls it made and the cost Moulds recorded for them.
 - Approvals in the menu: what your agent asked to have approved, waiting for a decision.
 - Credits in the menu: your organisation's credits, what was used today and in the last 30 days, and what each agent used.
-To read its logs here: moulds logs --agent <name>. To see your organisation's credits here: moulds credits."
+To read its logs here: moulds logs --agent <name>. To see your organisation's credits here: moulds credits. The docs are at https://moulds.ai/docs: how agents run and their limits, the controls, and how to call the agent."
 
 When the person asks about Needs approval, say exactly: "A host that needs approval can be reached only while a run started by an approval is running. Moulds does not check what that run sends or how many calls it makes; the run's page lists every call it made to that host. How to report items and ask for approval: /guides/approvals on the dashboard."
