@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check the moulds plugin against the published moulds command line.
 # Usage: scripts/check-plugin.sh [moulds version, default 0.1.2]. Needs claude and uv. Exit 0 when every check passes.
+# CHECK_CODEX=1 scripts/check-plugin.sh also starts the codex on this machine, to install the plugin with it. Without it no codex is started.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PLUGIN="$ROOT/plugins/moulds"
@@ -92,8 +93,12 @@ grep -qF 'claude plugin install moulds --marketplace moulds-ai/claude-plugins &&
 grep -qF 'codex plugin marketplace add moulds-ai/claude-plugins && codex plugin add moulds@moulds && codex "Put this agent into production"' "$PLUGIN/README.md" && grep -qF 'codex plugin marketplace add moulds-ai/claude-plugins && codex plugin add moulds@moulds && codex "Put this agent into production"' "$ROOT/README.md" && grep -qF 'codex "Audit this agent with Moulds"' "$PLUGIN/README.md" && pass "the line for Codex is there" || fail "the line for Codex is missing"
 grep -q 'ask to run the same command outside the sandbox' "$SKILL" && grep -q 'is not the yes of step 5 or step 7' "$SKILL" && pass "a sandbox is not taken for a missing tool, nor its leave for the person's yes" || fail "the sandbox rule is missing"
 grep -oi 'claude[a-z.]*' "$SKILL" | grep -qvx 'claude.ai' && fail "the skill names Claude where any assistant is meant" || pass "the skill speaks to any assistant"
-# With a codex on this machine: it reads this marketplace and installs the plugin, in a home of its own. No session is started.
-if command -v codex >/dev/null 2>&1; then
+# Only with CHECK_CODEX=1: the codex on this machine installs the plugin from here, in a home of its own. No session is started.
+if [ "${CHECK_CODEX:-}" != 1 ]; then
+  echo "SKIP  codex was not started; CHECK_CODEX=1 lets it install the plugin"
+elif ! command -v codex >/dev/null 2>&1; then
+  fail "CHECK_CODEX=1, but there is no codex on this machine"
+else
   export CODEX_HOME="$TMP/codex"
   mkdir -p "$CODEX_HOME"
   codex plugin marketplace add "$ROOT" >"$TMP/codex1" 2>&1 && codex plugin add moulds@moulds >"$TMP/codex2" 2>&1 && codex plugin list 2>/dev/null | grep -q 'moulds@moulds *installed, enabled' && pass "$(codex --version) installs the plugin" || fail "codex: $(cat "$TMP/codex1" "$TMP/codex2" 2>/dev/null | tail -1)"
