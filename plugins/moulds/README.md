@@ -16,7 +16,7 @@ To start with Codex:
 
     codex plugin marketplace add moulds-ai/claude-plugins && codex plugin add moulds@moulds && codex "Put this agent into production"
 
-It needs Codex 0.131.0 or later (`codex update`). Codex finds a new plugin when it starts, so leave a session that is open. With its default settings Codex runs commands in a sandbox and asks before one leaves it: allow the `moulds` and `docker` commands, because the sandbox has no Docker and no network, and `moulds audit` keeps its report outside your agent's folder.
+It needs Codex 0.131.0 or later (`codex update`). Codex finds a new plugin when it starts, so leave a session that is open. With its default settings Codex runs commands in a sandbox and asks before one leaves it: allow the `uv`, `moulds` and `docker` commands, because the sandbox has no Docker and no network, and may write only into your agent's folder: `uv tool install moulds` and the report of `moulds audit` go elsewhere.
 
 To only see what your code names, end the line with `claude "Audit this agent with Moulds"` or `codex "Audit this agent with Moulds"`, or ask for that in an open session: your assistant lists the model providers and web addresses in it and the keys it reads, runs nothing of yours and sends nothing to Moulds.
 
