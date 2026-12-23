@@ -1,24 +1,30 @@
-# Moulds for Claude Code
+# Moulds for Claude Code and Codex
 
 Your team built the agent. We keep it running.
 
-Moulds is a hosted service: it runs a Python AI agent you already built (LangGraph, LangChain, CrewAI or a plain function) in production, on its own servers, and puts every call it makes through one proxy with an allowlist, a daily spend cap and approvals. This plugin's skill tells Claude how to put your agent on Moulds.
+Moulds is a hosted service: it runs a Python AI agent you already built (LangGraph, LangChain, CrewAI or a plain function) in production, on its own servers, and puts every call it makes through one proxy with an allowlist, a daily spend cap and approvals. This plugin's skill tells Claude Code or Codex how to put your agent on Moulds.
 
 With no account you get the model providers and web addresses your code names, and proof that your agent answers in a container on your machine. Deploying it needs an early-access account: ask for one at https://app.moulds.ai/waitlist; each request is approved by hand. Moulds is free during early access. Pricing will be announced before anything is charged.
 
-To start, in a terminal, in your agent's folder:
+To start with Claude Code, in a terminal, in your agent's folder:
 
     claude plugin install moulds --marketplace moulds-ai/claude-plugins && claude "Put this agent into production"
 
 It needs Claude Code 2.1.292 or later (`claude update`). Already in Claude Code? Run `/plugin marketplace add moulds-ai/claude-plugins` and `/plugin install moulds@moulds`, then ask Claude "put this agent into production" or type `/moulds:deploy`.
 
-To only see what your code names, end the line with `claude "Audit this agent with Moulds"`, or ask for that in Claude Code: Claude lists the model providers and web addresses in it and the keys it reads, runs nothing of yours and sends nothing to Moulds.
+To start with Codex:
 
-For a deploy you need Python 3.11 or newer, git and Docker running; for an audit, no Docker and no commit. Claude offers to install the `moulds` command: `uv tool install moulds`, or `pipx install moulds`.
+    codex plugin marketplace add moulds-ai/claude-plugins && codex plugin add moulds@moulds && codex "Put this agent into production"
+
+It needs Codex 0.131.0 or later (`codex update`). Codex finds a new plugin when it starts, so leave a session that is open. With its default settings Codex runs commands in a sandbox and asks before one leaves it: allow the `uv`, `moulds` and `docker` commands, because the sandbox has no Docker and no network, and may write only into your agent's folder: `uv tool install moulds` and the report of `moulds audit` go elsewhere.
+
+To only see what your code names, end the line with `claude "Audit this agent with Moulds"` or `codex "Audit this agent with Moulds"`, or ask for that in an open session: your assistant lists the model providers and web addresses in it and the keys it reads, runs nothing of yours and sends nothing to Moulds.
+
+For a deploy you need Python 3.11 or newer, git and Docker running; for an audit, no Docker and no commit. Your assistant offers to install the `moulds` command: `uv tool install moulds`, or `pipx install moulds`.
 
 ## What runs, and what is sent
 
-The plugin runs nothing itself: Claude asks before it installs `moulds`, runs your agent or deploys it, never asks for your token, and works within your Claude Code permissions.
+The plugin runs nothing itself: your assistant asks before it installs `moulds`, runs your agent or deploys it, never asks for your token, and works within the permissions you gave Claude Code or Codex.
 
 | Command | Reads | Writes | Sends |
 |---|---|---|---|
