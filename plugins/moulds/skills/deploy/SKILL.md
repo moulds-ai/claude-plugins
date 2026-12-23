@@ -7,18 +7,18 @@ description: 'Put a Python AI agent the person already built into production on 
 
 Moulds runs an agent the person's team already built, in production. Every outbound call the agent makes goes through one proxy, where an allowlist, a daily spend cap and approvals are enforced, and Moulds records every call and the cost of the OpenAI, Anthropic and Gemini model calls it prices. The `moulds` command line, from PyPI, prepares the repository and deploys it. Steps 1 to 5 need no account. Step 7 needs a Moulds account.
 
-When the person only wants an audit, or to know what their agent calls ("audit this agent with Moulds"), do the section "Only an audit" and nothing else. When the person wants to deploy, begin your first reply, before step 1, with exactly: "Here, on your machine and with no account, I will prepare your repository for Moulds, list the model providers and web addresses your code names, and check that your agent answers in a container. Deploying it to Moulds needs an early-access account, which Moulds approves by hand: you ask for one at https://app.moulds.ai/waitlist."
+When the person only wants an audit, or to know what their agent calls ("audit this agent with Moulds"), do the section "Only an audit" and nothing else. When the person wants to deploy: before you use any tool, say exactly: "Here, on your machine and with no account, I will prepare your repository for Moulds, list the model providers and web addresses your code names, and check that your agent answers in a container. Deploying it to Moulds needs an early-access account, which Moulds approves by hand: you ask for one at https://app.moulds.ai/waitlist."
 
 ## Only an audit
 
 An audit reads the code. It runs nothing of the person's, sends nothing to Moulds, and needs no account, no Docker and no commit: ask for none of them. Do not run `moulds init`, `moulds check`, `moulds login` or `moulds deploy` here. The rules for every step, below, hold.
 
-1. Begin with exactly: "I will read your agent's code with moulds audit. It runs nothing of yours and sends nothing to Moulds."
+1. Before you use any tool, say exactly: "I will read your agent's code with moulds audit. It runs nothing of yours and sends nothing to Moulds."
 2. Do step 1.2: the agent is written in Python. Skip the rest of step 1.
 3. Do step 2 for the `moulds` command alone: any version will do, so ask for no upgrade, and skip its last paragraph, on git and Docker. If you cannot run commands here, give the person step 2's install line and `moulds audit`, and stop.
 4. Run `moulds audit` in the agent's folder. When it says `not a git repository`, do not quote it; say only: "moulds audit reads the files git knows, so this folder needs to be a git repository. Nothing has to be committed. Shall I run git init?" Run `git init` only after a yes, then `moulds audit` again. After a no, stop.
 5. Read only the report file it names on its `audit: report` line. Tell the person, in plain words: the model providers the code uses, the web addresses written in it, and the names of the environment variables it reads (names only). When it found none of one of the three, say so. Say where on this machine the report is. The output and the report may name `moulds audit run` or `moulds policy`: do not pass that on.
-6. End with exactly: "That is what your code names; what it calls when it runs can be more. Do you want me to put this agent on Moulds?" Stop there. After a yes, begin with the first reply for a deploy, above, then step 1.
+6. End with exactly: "That is what your code names; what it calls when it runs can be more. Do you want me to put this agent on Moulds?" Stop there. After a yes, say the sentence for a deploy, above, before you use any tool, then do step 1.
 
 ## Rules for every step
 

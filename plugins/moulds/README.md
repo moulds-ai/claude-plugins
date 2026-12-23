@@ -6,7 +6,15 @@ Moulds is a hosted service: it runs a Python AI agent you already built (LangGra
 
 With no account you get the model providers and web addresses your code names, and proof that your agent answers in a container on your machine. Deploying it needs an early-access account: ask for one at https://app.moulds.ai/waitlist; each request is approved by hand. Moulds is free during early access. Pricing will be announced before anything is charged.
 
-To start, run `/plugin marketplace add moulds-ai/claude-plugins` and `/plugin install moulds@moulds` in Claude Code, then ask Claude "put this agent into production" or type `/moulds:deploy`. To only see what your code names, ask "audit this agent with Moulds": Claude lists the model providers and web addresses in it and the keys it reads, runs nothing of yours and sends nothing to Moulds. For a deploy you need Python 3.11 or newer, git and Docker running; for an audit, no Docker and no commit; Claude offers to install the `moulds` command: `uv tool install moulds`, or `pipx install moulds`.
+To start, in a terminal, in your agent's folder:
+
+    claude plugin install moulds --marketplace moulds-ai/claude-plugins && claude "Put this agent into production"
+
+It needs Claude Code 2.1.292 or later (`claude update`). Already in Claude Code? Run `/plugin marketplace add moulds-ai/claude-plugins` and `/plugin install moulds@moulds`, then ask Claude "put this agent into production" or type `/moulds:deploy`.
+
+To only see what your code names, end the line with `claude "Audit this agent with Moulds"`, or ask for that in Claude Code: Claude lists the model providers and web addresses in it and the keys it reads, runs nothing of yours and sends nothing to Moulds.
+
+For a deploy you need Python 3.11 or newer, git and Docker running; for an audit, no Docker and no commit. Claude offers to install the `moulds` command: `uv tool install moulds`, or `pipx install moulds`.
 
 ## What runs, and what is sent
 
