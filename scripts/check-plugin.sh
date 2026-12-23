@@ -89,6 +89,15 @@ grep -qE 'pip install moulds|python3 -m pip' "$SKILL" "$PLUGIN/README.md" && fai
 only=$(sed -n '/^## Only an audit$/,/^## Rules for every step$/p' "$SKILL")
 printf '%s' "$only" | grep -q 'needs no account, no Docker and no commit: ask for none of them' && printf '%s' "$only" | grep -q 'Do not run `moulds init`, `moulds check`, `moulds login` or `moulds deploy` here' && grep -q 'do the section "Only an audit" and nothing else' "$SKILL" && pass "a person who only wants an audit is asked for nothing else" || fail "the audit-only rule is missing"
 grep -qF 'claude plugin install moulds --marketplace moulds-ai/claude-plugins && claude "Put this agent into production"' "$PLUGIN/README.md" && grep -qF 'claude "Audit this agent with Moulds"' "$PLUGIN/README.md" && claude plugin install --help | grep -q -- --marketplace && pass "the README's one line is there, and Claude Code knows its option" || fail "the README's one line is missing, or Claude Code does not know --marketplace"
+grep -qF 'codex plugin marketplace add moulds-ai/claude-plugins && codex plugin add moulds@moulds && codex "Put this agent into production"' "$PLUGIN/README.md" && grep -qF 'codex plugin marketplace add moulds-ai/claude-plugins && codex plugin add moulds@moulds && codex "Put this agent into production"' "$ROOT/README.md" && grep -qF 'codex "Audit this agent with Moulds"' "$PLUGIN/README.md" && pass "the line for Codex is there" || fail "the line for Codex is missing"
+grep -q 'ask to run the same command outside the sandbox' "$SKILL" && grep -q 'is not the yes of step 5 or step 7' "$SKILL" && pass "a sandbox is not taken for a missing tool, nor its leave for the person's yes" || fail "the sandbox rule is missing"
+grep -oi 'claude[a-z.]*' "$SKILL" | grep -qvx 'claude.ai' && fail "the skill names Claude where any assistant is meant" || pass "the skill speaks to any assistant"
+# With a codex on this machine: it reads this marketplace and installs the plugin, in a home of its own. No session is started.
+if command -v codex >/dev/null 2>&1; then
+  export CODEX_HOME="$TMP/codex"
+  mkdir -p "$CODEX_HOME"
+  codex plugin marketplace add "$ROOT" >"$TMP/codex1" 2>&1 && codex plugin add moulds@moulds >"$TMP/codex2" 2>&1 && codex plugin list 2>/dev/null | grep -q 'moulds@moulds *installed, enabled' && pass "$(codex --version) installs the plugin" || fail "codex: $(cat "$TMP/codex1" "$TMP/codex2" 2>/dev/null | tail -1)"
+fi
 grep -q 'Credits in the menu:' "$SKILL" && fail "Credits stands under the person's name, not in the menu" || pass "Credits is named where it stands"
 for url in https://app.moulds.ai/waitlist https://app.moulds.ai/sign-in; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
