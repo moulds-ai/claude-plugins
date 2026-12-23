@@ -50,6 +50,7 @@ entry: {entry} (
 is a class, which the server cannot call
 Poetry-only project
 audit: report {md_path}
+not a git repository
 uncommitted changes NOT in the build
 passed")
 already live; nothing to do
@@ -84,6 +85,9 @@ grep -qF -- "$P" "$SKILL" && grep -qF -- "$P" "$PLUGIN/README.md" && grep -q 'Ne
 grep -qE '[$€£][[:space:]]*[0-9]|[0-9][0-9.,]*[[:space:]]*(USD|EUR|GBP|dollars?|euros?)|per (agent|month|year)|/month|/year' "$SKILL" "$PLUGIN/README.md" "$PLUGIN/.claude-plugin/plugin.json" && fail "an amount of money is named" || pass "no amount of money is named"
 grep -q 'begin your first reply, before step 1' "$SKILL" && grep -q 'approves by hand: you ask for one at https://app.moulds.ai/waitlist' "$SKILL" && pass "the first reply names the account and the waitlist" || fail "the first reply's account sentence is missing"
 grep -qE 'pip install moulds|python3 -m pip' "$SKILL" "$PLUGIN/README.md" && fail "a pip install line (refused by a managed Python)" || pass "no pip install line"
+only=$(sed -n '/^## Only an audit$/,/^## Rules for every step$/p' "$SKILL")
+printf '%s' "$only" | grep -q 'needs no account, no Docker and no commit: ask for none of them' && printf '%s' "$only" | grep -q 'Do not run `moulds init`, `moulds check`, `moulds login` or `moulds deploy` here' && grep -q 'do the section "Only an audit" and nothing else' "$SKILL" && pass "a person who only wants an audit is asked for nothing else" || fail "the audit-only rule is missing"
+grep -q 'Credits in the menu:' "$SKILL" && fail "Credits stands under the person's name, not in the menu" || pass "Credits is named where it stands"
 for url in https://app.moulds.ai/waitlist https://app.moulds.ai/sign-in; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
   [ "$code" = 200 ] && pass "$url answers 200" || fail "$url answers $code"
