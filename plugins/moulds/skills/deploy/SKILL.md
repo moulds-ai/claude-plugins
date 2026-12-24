@@ -109,8 +109,8 @@ Say, with the agent's name filled in:
 - Settings, API keys: make a key to call it.
 - Settings, Secrets: add each key your agent reads, and press Restart now as you save it.
 - Settings, Model key (shown when Moulds provides an Anthropic key for your organisation): which key this agent's model calls use; for an agent with a key of its own, owners and approvers switch it to the key Moulds provides with Use Moulds' key, then Remove and restart, which removes its model provider keys and restarts it.
-- Settings, Addresses this agent may reach: with none listed, every public address is allowed and every call is recorded; once you list addresses, Moulds refuses every address you have not allowed. Allow or block each address, or mark it Needs approval.
-- Settings, Daily spend cap: there is none until you set one. The cap counts the OpenAI, Anthropic and Gemini model calls Moulds prices; at the cap, Moulds refuses its OpenAI, Anthropic and Gemini model calls until 00:00 UTC.
+- Settings, Addresses this agent may reach: with none listed, every public address is allowed and every call is recorded; once you list addresses, Moulds refuses every address that is not on the list. Each address on it is Open, Shut or Needs approval.
+- Settings, Daily limit (the daily spend cap): there is none until you set one. It counts the OpenAI, Anthropic and Gemini model calls Moulds prices; once it is reached, Moulds refuses its OpenAI, Anthropic and Gemini model calls until 00:00 UTC.
 - Settings, Remove this agent (owners only): type the agent's name as it appears in its address and press Remove agent. Moulds stops and removes its container and deletes its secrets; its runs stay readable. It cannot be undone.
 - Outcomes, and Runs in the menu: every run, the calls it made and the cost Moulds recorded for them.
 - Approvals in the menu: what your agent asked to have approved, waiting for a decision.

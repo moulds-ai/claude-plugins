@@ -44,7 +44,7 @@ Moulds stores each outbound call's time, address, method, path, proxy decision, 
 
 **The key Moulds provides.** Where Moulds provides an Anthropic key for your organisation, an agent whose image `moulds init` made, with no model provider key among its secrets, uses it, and its calls to Anthropic are paid from your organisation's credits. Calls that carry the agent's own key cost no credits. There, the agent's Settings show a Model key card that says which key it uses. The Credits page and `moulds credits` show what is left and what each agent used.
 
-**Defaults.** Addresses: with none listed, every public address is allowed; once you list addresses, Moulds refuses every address you have not allowed. Daily spend cap: there is none until you set one. The cap counts the OpenAI, Anthropic and Gemini model calls Moulds prices.
+**Defaults.** Addresses: with none listed, every public address is allowed; once you list addresses, Moulds refuses every address that is not on the list. Daily limit (the daily spend cap): there is none until you set one. It counts the OpenAI, Anthropic and Gemini model calls Moulds prices.
 
 **Approvals.** A host that needs approval can be reached only while a run started by an approval is running. Moulds does not check what that run sends or how many calls it makes; the run's page lists every call it made to that host. For example, your agent returns a drafted post; a person may edit it and approves it on the Approvals page. Moulds then starts a new run with that post, which can reach the posting address you marked Needs approval.
 
